@@ -1,20 +1,32 @@
+min_version = "2026.12.21"
+
+[vars.repos_dir]
+default = "~/Project/Personal"
+
 [bootstrap.packages]
 "zypper:git" = "latest"
+"zypper:lazygit" = "latest"
 "zypper:ripgrep" = "latest"
+"zypper:fd" = "latest"
+"zypper:eza" = "latest"
+"zypper:starship" = "latest"
 
 [bootstrap.repos]
-"~/Project/dotfiles" = { url = "https://github.com/github-sgsw/dotfiles.git", ref = "main" }
-"~/Project/helix" = { url = "https://github.com/helix-editor/helix.git", ref = "master" }
-"~/Project/wezterm" = { url = "https://github.com/wezterm/wezterm.git", ref = "main" }
+"{{ vars.repos_dir }}/dotfiles" = { url = "https://github.com/github-sgsw/dotfiles.git", ref = "main" }
+"{{ vars.repos_dir }}/helix" = { url = "https://github.com/helix-editor/helix.git", ref = "master" }
+"{{ vars.repos_dir }}/wezterm" = { url = "https://github.com/wezterm/wezterm.git", ref = "main", depth = 1 }
 
 [dotfiles]
-"~/.config/mise" = "~/Project/dotfiles/mise"
-"~/.gitconfig" = "~/Project/dotfiles/.gitconfig"
-"~/.zshrc" = "~/Project/dotfiles/.zshrc"
-"~/.config/wezterm" = "~/Project/dotfiles/wezterm"
-"~/.config/helix" = "~/Project/dotfiles/helix"
-"~/.config/sheldon" = "~/Project/dotfiles/sheldon"
-"~/.config/starship" = "~/Project/dotfiles/starship"
+"~/.config/mise" = "{{ vars.repos_dir }}/dotfiles/mise"
+"~/.gitconfig" = "{{ vars.repos_dir }}/dotfiles/git/.gitconfig"
+"~/.zshrc" = "{{ vars.repos_dir }}/dotfiles/zsh/.zshrc"
+"~/.config/wezterm" = "{{ vars.repos_dir }}/dotfiles/wezterm"
+"~/.config/helix" = "{{ vars.repos_dir }}/dotfiles/helix"
+"~/.config/sheldon" = "{{ vars.repos_dir }}/dotfiles/sheldon"
+"~/.config/starship.toml" = "{{ vars.repos_dir }}/dotfiles/starship.toml"
+
+[env]
+EDITOR = "hx"
 
 [bootstrap.mise_shell_activate]
 zsh = true
@@ -27,8 +39,20 @@ java = "25"
 node = "latest"
 rust = "stable"
 
-[tasks.bootstrap]
-run = [
-  "cd ~/Project/helix",
-  "cargo install --path helix-term --locked"
-]
+[settings]
+dotfiles.root = "~/dotfiles"
+dotfiles.default_mode = "symlink"
+
+[tasks.font]
+description = "font install"
+file = "~/Project/Private/dotfiles/mise/tasks/font.sh"
+
+[tasks.helix]
+description = "build helix editor"
+file = "{{ vars.repos_dir }}/dotfiles/mise/tasks/helix.sh"
+dir = "{{ vars.repos_dir }}/helix"
+
+[tasks.wezterm]
+description = "build wezterm"
+file = "{{ vars.repos_dir }}/dotfiles/mise/tasks/wezterm.sh"
+dir = "{{ vars.repos_dir }}/wezterm"
