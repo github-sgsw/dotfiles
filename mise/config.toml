@@ -25,11 +25,11 @@ default = "~/Project/Personal"
 "~/.config/sheldon" = "{{ vars.repos_dir }}/dotfiles/sheldon"
 "~/.config/starship.toml" = "{{ vars.repos_dir }}/dotfiles/starship.toml"
 
-[env]
-EDITOR = "hx"
-
 [bootstrap.mise_shell_activate]
 zsh = true
+
+[env]
+EDITOR = "hx"
 
 [tools]
 coursier = "latest"
@@ -40,12 +40,16 @@ node = "latest"
 rust = "stable"
 
 [settings]
+minimum_release_age = "5d"
 dotfiles.root = "~/dotfiles"
 dotfiles.default_mode = "symlink"
 
+[tasks.bootstrap]
+depends = ["font", "helix", "wezterm"]
+
 [tasks.font]
 description = "font install"
-file = "~/Project/Private/dotfiles/mise/tasks/font.sh"
+file = "{{ vars.repos_dir }}/dotfiles/mise/tasks/font.sh"
 
 [tasks.helix]
 description = "build helix editor"
