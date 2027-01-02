@@ -1,19 +1,22 @@
 # Author: Paul Graydon <untimely.creation97@proton.me>
 
 attribute = { fg = "cyan" }
-comment = { fg = "comment", modifiers = ["italic"] }
 "comment.block.documentation" = { fg = "yellow" }
 "comment.line.documentation" = { fg = "yellow" }
 constant = { fg = "orange" }
 "constant.builtin" = { fg = "aqua" }
 "constant.character" = { fg = "light-green" }
 "constant.character.escape" = { fg = "magenta" }
+
+
+
+
 constructor = { fg = "aqua" }
 function = { fg = "blue", modifiers = ["italic"] }
 "function.builtin" = { fg = "aqua" }
 "function.macro" = { fg = "cyan" }
 "function.special" = { fg = "cyan" }
-keyword = { fg = "purple", modifiers = ["italic"] }
+keyword = { fg = "purple", modifiers = ["bold"] }
 "keyword.control" = { fg = "magenta" }
 "keyword.control.import" = { fg = "cyan" }
 "keyword.control.return" = { fg = "purple", modifiers = ["italic"] }

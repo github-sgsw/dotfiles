@@ -1,0 +1,6 @@
+git:
+  diffRenderers:
+    - command: delta --paging=never --side-by-side --line-numbers
+
+gui:
+  nerdFontVersion: "3"
